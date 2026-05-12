@@ -33,10 +33,10 @@ All tools are on `user-atlassian-mcp-server`. Read tool schemas before calling.
 | Setting | Value |
 |---------|-------|
 | JIRA project | `EXAMPLE-PROJ` |
-| Board ID | `<BOARD_ID>` (MP and AppCore Current Sprint) |
+| Board ID | `{BOARD_ID}` (MP and AppCore Current Sprint) |
 | Confluence space | `QUALITY` |
-| Production page | `<PROD_PAGE_ID>` |
-| Test page | `<TEST_PAGE_ID>` |
+| Production page | `{PROD_PAGE_ID}` |
+| Test page | `{TEST_PAGE_ID}` |
 
 ## JIRA Custom Fields
 
@@ -48,7 +48,7 @@ All tools are on `user-atlassian-mcp-server`. Read tool schemas before calling.
 ## Workflow
 
 1. **Ask for sprint identifier** — ask the user: "What sprint do you want to generate?" The user will reply with the sprint name in `FY__Q_._` format (e.g. `FY26Q3.2`). If the response doesn't match the expected `FY##Q#.#` pattern, ask the user to provide the correct format before proceeding.
-2. **Match sprint in JIRA** — use `jira_get_sprints_from_board` on board `<BOARD_ID>` and match the user-provided identifier to a sprint name. Use the matched sprint's ID, start date, and end date.
+2. **Match sprint in JIRA** — use `jira_get_sprints_from_board` on board `{BOARD_ID}` and match the user-provided identifier to a sprint name. Use the matched sprint's ID, start date, and end date.
 3. **Pull all issues (paginated)** — call `jira_get_sprint_issues` with fields `summary,status,issuetype,description,customfield_XXXXX`, limit 50. If the response returns 50 issues, call again with `startAt=50`, then `startAt=100`, and so on until fewer than 50 issues are returned. Combine all results.
 4. **Fetch epic names** — for each unique `customfield_XXXXX` value, call `jira_get_issue` to get `customfield_YYYYY`
 5. **Group by epic** — map issues to their epic name; null epic link → "Bug Fixes / Misc"
@@ -77,7 +77,7 @@ All tools are on `user-atlassian-mcp-server`. Read tool schemas before calling.
 ```xml
 <ac:structured-macro ac:name="jira" ac:schema-version="1">
   <ac:parameter ac:name="server">Company Jira</ac:parameter>
-  <ac:parameter ac:name="serverId"><YOUR_JIRA_SERVER_ID></ac:parameter>
+  <ac:parameter ac:name="serverId">{YOUR_JIRA_SERVER_ID}</ac:parameter>
   <ac:parameter ac:name="key">EXAMPLE-PROJ-XXXX</ac:parameter>
 </ac:structured-macro>
 ```
@@ -107,7 +107,7 @@ All tools are on `user-atlassian-mcp-server`. Read tool schemas before calling.
 ## Guardrails
 
 18. **Always confirm** before pushing to Confluence
-19. **Default to test page** (`<TEST_PAGE_ID>`) unless user explicitly says production
+19. **Default to test page** (`{TEST_PAGE_ID}`) unless user explicitly says production
 20. **Never overwrite** existing sprint sections — append new ones
 21. **Sync Confluence after rule changes** — when a rule or template is updated, proactively offer to update the Confluence page to match the new rules
 22. **Paginate all JIRA queries** — never assume a single API call returns all issues. Always paginate until fewer results than the limit are returned.
@@ -124,7 +124,7 @@ How to populate the three footer rows in Table 2 using JIRA API data.
 ### Issues added after sprint start
 
 1. Call `jira_search` with JQL `sprint = {SPRINT_ID}`, fields `summary,status,created,resolutiondate`, limit 50, and `expand: "changelog"`
-2. For each issue, find the changelog entry where `field = "Sprint"` and `to_id` contains the sprint ID (e.g. `<SPRINT_ID>`). This is when the issue was added.
+2. For each issue, find the changelog entry where `field = "Sprint"` and `to_id` contains the sprint ID (e.g. `{SPRINT_ID}`). This is when the issue was added.
 3. Compare that changelog `created` timestamp against the sprint `start_date`
 4. If the changelog date is **after** the sprint start date → issue was added after start
 5. Split these issues by platform (iOS/Android) and place JIRA macros in the appropriate columns
@@ -209,7 +209,7 @@ This is the exact Confluence storage format HTML for a sprint section. Replace p
 Each issue reference uses this macro (replace `{KEY}`):
 
 ```xml
-<ac:structured-macro ac:name="jira" ac:schema-version="1"><ac:parameter ac:name="server">Company Jira</ac:parameter><ac:parameter ac:name="serverId"><YOUR_JIRA_SERVER_ID></ac:parameter><ac:parameter ac:name="key">{KEY}</ac:parameter></ac:structured-macro>
+<ac:structured-macro ac:name="jira" ac:schema-version="1"><ac:parameter ac:name="server">Company Jira</ac:parameter><ac:parameter ac:name="serverId">{YOUR_JIRA_SERVER_ID}</ac:parameter><ac:parameter ac:name="key">{KEY}</ac:parameter></ac:structured-macro>
 ```
 
 Multiple macros in one cell: separate with `<br/>`.

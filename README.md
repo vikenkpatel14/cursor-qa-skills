@@ -26,15 +26,20 @@ Each folder contains a `SKILL.md` file with YAML frontmatter (`name`, `descripti
 
 ## Customizing for your team
 
-These skills reference generic placeholders (`EXAMPLE-PROJ`, `<BOARD_ID>`, `your-jira-instance.com`, etc.). Search and replace these with your team's actual values:
+These skills reference generic placeholders. Search and replace these with your team's actual values:
 
-- `EXAMPLE-PROJ` → your JIRA project key
-- `<BOARD_ID>`, `<SPRINT_ID>`, `<PROD_PAGE_ID>`, `<TEST_PAGE_ID>` → your JIRA / Confluence IDs
-- `your-jira-instance.com` → your JIRA host
-- `your-org` → your GitHub / Slack org slug
-- `customfield_XXXXX` / `customfield_YYYYY` → your Epic Link / Epic Name custom field IDs
-- `/path/to/your/builds/` → your local builds folder
-- `your.name@yourcompany.com` → your work email
+| Placeholder | Replace with |
+|---|---|
+| `EXAMPLE-PROJ` | Your JIRA project key |
+| `{BOARD_ID}` | Your JIRA board ID |
+| `{SPRINT_ID}` | A JIRA sprint ID (for examples) |
+| `{PROD_PAGE_ID}` / `{TEST_PAGE_ID}` | Your Confluence page IDs |
+| `{YOUR_JIRA_SERVER_ID}` | Your Confluence-JIRA application link server ID |
+| `your-jira-instance.com` | Your JIRA host |
+| `your-org` | Your GitHub / Slack org slug |
+| `customfield_XXXXX` / `customfield_YYYYY` | Your Epic Link / Epic Name custom field IDs |
+| `/path/to/your/builds/` | Your local builds folder |
+| `your.name@yourcompany.com` | Your work email |
 
 ## About
 

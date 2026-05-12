@@ -47,7 +47,7 @@ Process up to 4 cards in parallel to save time.
 
 ## Step 4: Identify User's Cards
 
-A card counts as "worked on" if **the current user** (configured by email or JIRA user ID) performed any of these actions in the changelog:
+A card counts as "worked on" if **the current user** (email: your.name@yourcompany.com, ID: JIRAUSER-XXXXX) performed any of these actions in the changelog:
 
 - **Status transition** — especially QA → Done or QA → Dev (sent back)
 - **Assigned themselves** to the card

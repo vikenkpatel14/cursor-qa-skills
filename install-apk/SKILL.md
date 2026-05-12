@@ -26,7 +26,7 @@ On every install request, ALWAYS do the following before installing:
 1. Scan both folders (and any subfolders) for all `.apk` files:
 
 ```bash
-find "/path/to/your/Documents/Z _ ipa builds/RC AOS" -name "*.apk" -type f
+find "/path/to/your/builds" -name "*.apk" -type f
 ```
 
 2. Parse each filename to determine type, version, and region:
@@ -56,10 +56,10 @@ The user will use shorthand to request installs. Match as follows:
 
 | User says | Type | Region | Match filename containing |
 |-----------|------|--------|---------------------------|
-| `26.21 R W` or `26.21 W` | RC | World | `App-26.21.*Release-World-RC` |
-| `26.21 R C` or `26.21 C` | RC | China | `App-26.21.*Release-China-RC` |
-| `26.21 P W` | Preview | World | `MyApp-26.21.*RegionA-Debug` |
-| `26.21 P C` | Preview | China | `MyApp-26.21.*RegionB-Debug` |
+| `26.21 R W` or `26.21 W` | RC | Region A | `App-26.21.*Release-RegionA-RC` |
+| `26.21 R C` or `26.21 C` | RC | Region B | `App-26.21.*Release-RegionB-RC` |
+| `26.21 P W` | Preview | Region A | `MyApp-26.21.*RegionA-Debug` |
+| `26.21 P C` | Preview | Region B | `MyApp-26.21.*RegionB-Debug` |
 | `feature branch <name>` | Feature | — | Match `<name>` against filenames in `Feature branch/` folder |
 
 **Default rule:** If the user only says a version + region without specifying R or P (e.g. `26.21 W` or `26.21 C`), always default to **RC (R)**.
